@@ -21,8 +21,11 @@ LABEL org.opencontainers.image.title="ozgo-cf-ddns" \
       org.opencontainers.image.source="https://github.com/notolac/ozgo-cf-ddns" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
+# Upgrade first: the alpine tag can lag behind security fixes that are
+# already in the Alpine repositories, and Trivy fails the build on those.
 # hadolint ignore=DL3018
-RUN apk add --no-cache ca-certificates \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache ca-certificates \
  && adduser -D -H -u 10001 -s /sbin/nologin ddns
 COPY --from=build /out/ozgo-cf-ddns /usr/local/bin/ozgo-cf-ddns
 USER 10001:10001
