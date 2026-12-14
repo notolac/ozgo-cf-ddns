@@ -14,7 +14,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
 
 # Alpine instead of scratch: CUSTOM_LOOKUP_CMD needs /bin/sh (busybox wget is
 # available for lookups too).
-FROM alpine:3.24
+FROM alpine:3.25
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="ozgo-cf-ddns" \
       org.opencontainers.image.description="Cloudflare DDNS agent: many records, one container, status page" \
